@@ -1,6 +1,17 @@
 name: telemetry-lab
 
 services:
+  simulator:
+    build: ./simulator
+    init: true
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_USER: simulator
+      MQTT_PASSWORD: ${MQTT_SIM_PASSWORD}
+    depends_on: [mosquitto]
+    networks: [appnet]
+    restart: unless-stopped
+    
   app:
     build:
       context: .
